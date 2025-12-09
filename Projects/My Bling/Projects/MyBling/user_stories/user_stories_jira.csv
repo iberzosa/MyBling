@@ -1,0 +1,269 @@
+Issue Key,Summary,Issue Type,Priority,Story Points,Component,Epic Link,Description,Acceptance Criteria
+US-001,Visualizar Patrimonio Neto Total,Story,Highest,3,Dashboard,EPIC-001: Dashboard y Visión General,"Como usuario de My Bling, quiero ver mi patrimonio neto total en el dashboard principal para conocer instantáneamente mi situación financiera global","- El patrimonio neto se muestra prominentemente en la parte superior del dashboard
+- El valor se calcula como: Total Activos - Total Pasivos
+- Se muestra en la moneda base configurada por el usuario
+- El valor se actualiza automáticamente cuando cambian las valoraciones
+- Se incluye indicador visual de tendencia (positivo/negativo) vs día anterior"
+US-002,Ver Distribución de Activos por Categoría,Story,Highest,5,Dashboard,EPIC-001: Dashboard y Visión General,"Como usuario de My Bling, quiero ver un gráfico de distribución de mis activos por categoría (Cash, Investment, Debt) para entender mi diversificación y asignación de activos","- Gráfico circular (pie chart) muestra distribución por Level (investment, cash, debt)
+- Cada categoría muestra valor absoluto y porcentaje
+- Los colores son consistentes y distinguibles
+- Al hacer click/hover se muestra detalle de la categoría
+- Opción de ver distribución por Class (segundo nivel de detalle)"
+US-003,Ver Resumen de Cambios Diarios,Story,Highest,2,Dashboard,EPIC-001: Dashboard y Visión General,"Como usuario de My Bling, quiero ver el cambio de mi patrimonio respecto al día anterior para monitorear el rendimiento diario de mis inversiones","- Se muestra el cambio absoluto (€/$ amount)
+- Se muestra el cambio porcentual (%)
+- Código de colores: verde para positivo, rojo para negativo
+- Datos provienen de Daily_Portfolio_Snapshots.change_1d"
+US-004,Ver Rendimiento YTD (Year-to-Date),Story,High,3,Dashboard,EPIC-001: Dashboard y Visión General,"Como usuario de My Bling, quiero ver el rendimiento acumulado de mi portfolio desde inicio de año para evaluar el progreso anual de mis inversiones","- Se muestra change_ytd (valor absoluto)
+- Se muestra change_ytd_pct (porcentaje)
+- Comparación visual con benchmark (opcional, nice to have)
+- Se recalcula automáticamente con cada actualización"
+US-005,Ver Lista de Holdings Principales,Story,High,3,Dashboard,EPIC-001: Dashboard y Visión General,"Como usuario de My Bling, quiero ver una lista resumida de mis holdings principales en el dashboard para tener una visión rápida de mis activos más importantes","- Top 5-10 holdings por valor mostrados
+- Cada holding muestra: nombre, tipo, valor actual, cambio diario
+- Ordenados por valor descendente
+- Link rápido para ver detalle completo del holding"
+US-006,Ver Contadores de Portfolio,Story,Medium,2,Dashboard,EPIC-001: Dashboard y Visión General,"Como usuario de My Bling, quiero ver estadísticas rápidas como número de holdings y posiciones para tener contexto sobre la complejidad de mi portfolio","- Contador de holdings activos (holdings_count)
+- Contador de posiciones activas (positions_count)
+- Desglose por categoría disponible al expandir"
+US-007,Crear Nuevo Holding,Story,Highest,5,Holdings,EPIC-002: Gestión de Holdings,"Como usuario de My Bling, quiero poder crear un nuevo holding (cuenta, inversión, deuda) para agregar nuevos activos o pasivos a mi portfolio","- Formulario con campos: Name, Level, Class, Type, Holding_currency, Notes
+- Validación de campos obligatorios
+- Dropdown jerárquico para Level > Class > Type
+- Selector de moneda con códigos ISO 4217
+- ID único generado automáticamente (HLD_XXX)
+- Confirmación visual de creación exitosa"
+US-008,Editar Holding Existente,Story,Highest,3,Holdings,EPIC-002: Gestión de Holdings,"Como usuario de My Bling, quiero poder modificar los datos de un holding existente para corregir errores o actualizar información","- Acceso desde lista de holdings o detalle del holding
+- Todos los campos editables excepto Holding_id
+- Validación de integridad al cambiar Level/Class/Type
+- Historial de modificaciones (nice to have)
+- Confirmación antes de guardar cambios"
+US-009,Eliminar Holding,Story,Highest,5,Holdings,EPIC-002: Gestión de Holdings,"Como usuario de My Bling, quiero poder eliminar un holding de mi portfolio para remover activos que ya no poseo","- Confirmación doble antes de eliminar (modal de confirmación)
+- Advertencia si el holding tiene posiciones o transacciones asociadas
+- Opción de archivar vs eliminar permanentemente
+- Cascada: eliminar o reasignar posiciones hijas
+- Log de eliminación para auditoría"
+US-010,Listar Todos los Holdings,Story,Highest,5,Holdings,EPIC-002: Gestión de Holdings,"Como usuario de My Bling, quiero ver una lista completa de todos mis holdings para tener visibilidad de todos mis activos y pasivos","- Vista de tabla con columnas: Name, Level, Class, Type, Valor Actual, Moneda
+- Filtros por Level (investment/cash/debt)
+- Filtros por Class y Type
+- Ordenación por cualquier columna
+- Búsqueda por nombre
+- Paginación si hay muchos registros"
+US-011,Ver Detalle de Holding,Story,Highest,8,Holdings,EPIC-002: Gestión de Holdings,"Como usuario de My Bling, quiero ver toda la información detallada de un holding específico para analizar en profundidad ese activo o pasivo","- Todos los campos del holding visibles
+- Valor actual (última valoración)
+- Lista de posiciones asociadas (si aplica)
+- Historial de transacciones del holding
+- Gráfico de evolución del valor
+- Rendimiento (unrealized PnL)"
+US-012,Filtrar Holdings por Tipo de Activo,Story,High,3,Holdings,EPIC-002: Gestión de Holdings,"Como usuario de My Bling, quiero filtrar mis holdings por tipo (Real Estate, Crypto, etc.) para analizar segmentos específicos de mi portfolio","- Filtro multinivel: Level > Class > Type
+- Filtros combinables (ej: investment + crypto)
+- Contador de resultados filtrados
+- Persistencia de filtros durante la sesión"
+US-013,Crear Nueva Posición,Story,Highest,5,Positions,EPIC-003: Gestión de Posiciones,"Como usuario de My Bling, quiero agregar una posición (ej: acciones) dentro de un holding para registrar inversiones específicas dentro de una cuenta","- Selector de holding padre
+- Campos: Position name, Ticker, Currency
+- Validación de ticker (formato válido)
+- ID único generado automáticamente (POS_XXX)
+- Auto-completado de tickers conocidos (nice to have)"
+US-014,Editar Posición Existente,Story,Highest,3,Positions,EPIC-003: Gestión de Posiciones,"Como usuario de My Bling, quiero modificar los datos de una posición para corregir información o actualizar detalles","- Editar: Position name, Ticker, Currency
+- No editable: Position_id, Holding_id
+- Validación de cambios
+- Confirmación de guardado"
+US-015,Eliminar Posición,Story,Highest,3,Positions,EPIC-003: Gestión de Posiciones,"Como usuario de My Bling, quiero eliminar una posición de mi portfolio para remover inversiones vendidas completamente","- Confirmación de eliminación
+- Advertencia si hay transacciones asociadas
+- Opción de marcar como cerrada vs eliminar
+- Mantener historial de transacciones para reporting"
+US-016,Listar Posiciones de un Holding,Story,Highest,3,Positions,EPIC-003: Gestión de Posiciones,"Como usuario de My Bling, quiero ver todas las posiciones dentro de un holding para analizar la composición de esa inversión","- Tabla con: Ticker, Name, Units, Current Price, Value, PnL%
+- Ordenación por valor o rendimiento
+- Totales agregados
+- Acceso rápido al detalle de cada posición"
+US-017,Ver Detalle de Posición,Story,Highest,8,Positions,EPIC-003: Gestión de Posiciones,"Como usuario de My Bling, quiero ver información detallada de una posición específica para analizar el rendimiento de esa inversión","- Datos básicos: Ticker, Name, Currency
+- Datos de valoración: Units, Price, Value, Cost Basis
+- PnL: Unrealized PnL, %
+- Historial de transacciones (compras/ventas)
+- Gráfico de evolución del precio
+- Cambios diarios (change_1d, change_1d_pct)"
+US-018,Ver Todas las Posiciones del Portfolio,Story,High,5,Positions,EPIC-003: Gestión de Posiciones,"Como usuario de My Bling, quiero ver una lista consolidada de todas mis posiciones para tener una visión global de todas mis inversiones en valores","- Vista de tabla con todas las posiciones
+- Agrupación por Holding opcional
+- Filtros por ticker, moneda
+- Ordenación por valor, rendimiento, nombre
+- Totales consolidados"
+US-019,Registrar Transacción de Holding,Story,Highest,5,Transactions,EPIC-004: Gestión de Transacciones,"Como usuario de My Bling, quiero registrar depósitos, retiros, ingresos o gastos en un holding para mantener un historial preciso de movimientos","- Tipos: DEPOSIT, WITHDRAWAL, INCOME, EXPENSE
+- Campos: Date, Type, Amount, Currency, Notes
+- Selector de holding
+- Validación de fechas y montos
+- Actualización automática del saldo (si aplica)"
+US-020,Registrar Transacción de Posición (Compra),Story,Highest,5,Transactions,EPIC-004: Gestión de Transacciones,"Como usuario de My Bling, quiero registrar una compra de valores en una posición para mantener el historial de adquisiciones y calcular cost basis","- Tipo: BUY
+- Campos: Date, Units, Price per unit, Amount, Currency, Notes
+- Cálculo automático: Amount = Units × Price per unit
+- Actualización del cost_basis de la posición
+- Actualización de units totales"
+US-021,Registrar Transacción de Posición (Venta),Story,Highest,8,Transactions,EPIC-004: Gestión de Transacciones,"Como usuario de My Bling, quiero registrar una venta de valores para calcular ganancias/pérdidas realizadas","- Tipo: SELL
+- Validación: units a vender <= units disponibles
+- Cálculo de P&L realizado (FIFO o promedio)
+- Reducción de units y ajuste de cost_basis
+- Registro de ganancia/pérdida realizada"
+US-022,Registrar Dividendo o Ingreso,Story,High,3,Transactions,EPIC-004: Gestión de Transacciones,"Como usuario de My Bling, quiero registrar dividendos recibidos en una posición para trackear ingresos pasivos de mis inversiones","- Tipo: INCOME
+- Campos: Date, Amount, Currency, Notes
+- No afecta units ni price_per_unit
+- Categorización: dividendo, interés, distribución"
+US-023,Registrar Acción Corporativa,Story,Medium,8,Transactions,EPIC-004: Gestión de Transacciones,"Como usuario de My Bling, quiero registrar splits, mergers u otras acciones corporativas para mantener precision en units y precios históricos","- Tipo: CORP.ACTION
+- Subtipos: Stock Split, Reverse Split, Merger, Spinoff
+- Ajuste automático de units para splits
+- Ajuste de precio histórico
+- Notes para documentar el evento"
+US-024,Listar Transacciones,Story,Highest,5,Transactions,EPIC-004: Gestión de Transacciones,"Como usuario de My Bling, quiero ver el historial de transacciones de un holding o posición para revisar los movimientos realizados","- Tabla cronológica (más reciente primero)
+- Filtros: por tipo, por fecha, por monto
+- Vista por holding o por posición
+- Exportación a CSV"
+US-025,Editar Transacción,Story,High,5,Transactions,EPIC-004: Gestión de Transacciones,"Como usuario de My Bling, quiero poder corregir una transacción errónea para mantener la precisión de mis registros","- Todos los campos editables excepto IDs
+- Recálculo de afectados (cost_basis, units)
+- Audit log del cambio
+- Confirmación de impacto antes de guardar"
+US-026,Eliminar Transacción,Story,High,5,Transactions,EPIC-004: Gestión de Transacciones,"Como usuario de My Bling, quiero eliminar una transacción registrada por error para corregir errores de entrada","- Confirmación de eliminación
+- Recálculo inverso de afectados
+- Audit log de eliminación
+- Advertencia de impacto en valoraciones"
+US-027,Actualizar Valoración Manual de Holding,Story,Highest,5,Valuations,EPIC-005: Valoraciones y Seguimiento,"Como usuario de My Bling, quiero actualizar manualmente el valor de un holding para reflejar el valor actual de activos no cotizados","- Input de valor actual
+- Fecha de valoración
+- Source = MANUAL
+- Cálculo automático de change_1d vs valoración anterior
+- Cálculo de unrealized_pnl si hay cost_basis"
+US-028,Ver Historial de Valoraciones,Story,High,5,Valuations,EPIC-005: Valoraciones y Seguimiento,"Como usuario de My Bling, quiero ver el historial de valoraciones de un holding o posición para analizar la evolución del valor en el tiempo","- Lista cronológica de valoraciones
+- Columnas: Date, Value, Change, Change%, PnL
+- Gráfico de línea temporal
+- Filtro por rango de fechas"
+US-029,Obtener Cotizaciones Automáticas,Story,Low,13,Valuations,EPIC-005: Valoraciones y Seguimiento,"Como usuario de My Bling, quiero que las cotizaciones de acciones se actualicen automáticamente para no tener que ingresar precios manualmente","- Integración con API de cotizaciones (Alpha Vantage, Yahoo Finance)
+- Actualización diaria automática
+- Source = API en valoraciones
+- Fallback a última cotización conocida si hay error
+- Indicador de última actualización"
+US-030,Ver Snapshot Diario del Portfolio,Story,High,5,Valuations,EPIC-005: Valoraciones y Seguimiento,"Como usuario de My Bling, quiero ver el resumen agregado de mi portfolio para una fecha específica para analizar mi situación financiera en un momento dado","- Selector de fecha
+- Mostrar: total_assets, total_liabilities, net_worth
+- Desglose: investment_value, cash_value, debt_value
+- Cambios: 1d, MTD, YTD
+- Contadores: holdings_count, positions_count"
+US-031,Generar Snapshot Automático,Story,High,8,System,EPIC-005: Valoraciones y Seguimiento,"Como sistema, quiero generar un snapshot diario del portfolio automáticamente para mantener el historial de evolución patrimonial","- Job diario que agrega valoraciones
+- Un registro por día en Daily_Portfolio_Snapshots
+- Cálculo de todos los campos derivados
+- Manejo de días sin cambios (copiar anterior)"
+US-032,Ver Gráfico de Evolución del Patrimonio,Story,Highest,8,Reports,EPIC-006: Análisis y Reportes,"Como usuario de My Bling, quiero ver un gráfico de línea con la evolución de mi patrimonio neto para visualizar tendencias a largo plazo","- Gráfico de línea temporal
+- Rangos: 1M, 3M, 6M, 1Y, YTD, All
+- Tooltips con valores exactos
+- Líneas para activos, pasivos y neto
+- Zoom y pan en el gráfico"
+US-033,Ver Rendimiento por Categoría de Activo,Story,High,5,Reports,EPIC-006: Análisis y Reportes,"Como usuario de My Bling, quiero comparar el rendimiento de diferentes categorías de activos para identificar qué tipos de inversiones funcionan mejor","- Tabla comparativa por Level/Class
+- Métricas: Valor, % Portfolio, Rendimiento 1D, YTD
+- Gráfico de barras comparativo
+- Ordenación por rendimiento"
+US-034,Ver Top Gainers y Losers,Story,High,5,Reports,EPIC-006: Análisis y Reportes,"Como usuario de My Bling, quiero ver las posiciones con mejor y peor rendimiento para identificar rápidamente éxitos y problemas","- Top 5 gainers por % y por valor absoluto
+- Top 5 losers por % y por valor absoluto
+- Período seleccionable: 1D, 1W, 1M, YTD
+- Link al detalle de cada posición"
+US-035,Generar Reporte de Posición Consolidada,Story,Medium,13,Reports,EPIC-006: Análisis y Reportes,"Como usuario de My Bling, quiero generar un reporte con todas mis posiciones y rendimientos para tener un documento formal de mi portfolio","- Formato PDF o HTML
+- Incluye: resumen ejecutivo, lista de holdings, posiciones, rendimientos
+- Gráficos de distribución
+- Fecha del reporte
+- Descargable o imprimible"
+US-036,Ver Análisis de Diversificación,Story,Medium,8,Reports,EPIC-006: Análisis y Reportes,"Como usuario de My Bling, quiero analizar la diversificación de mi portfolio para evaluar y reducir el riesgo de concentración","- Distribución por moneda
+- Distribución por sector/clase
+- Distribución geográfica (si hay datos)
+- Alertas de sobre-concentración
+- Comparación con allocation ideal (opcional)"
+US-037,Ver P&L Realizado vs No Realizado,Story,High,5,Reports,EPIC-006: Análisis y Reportes,"Como usuario de My Bling, quiero ver mis ganancias/pérdidas realizadas vs no realizadas para entender mi rendimiento real y potencial","- Tabla con unrealized_pnl por posición
+- Suma total de PnL no realizado
+- Historial de PnL realizado (de ventas)
+- Desglose por período (YTD, año anterior)"
+US-038,Registrar Nueva Cuenta,Story,Highest,5,Auth,EPIC-007: Autenticación y Seguridad,"Como nuevo usuario, quiero crear una cuenta en My Bling para comenzar a trackear mi portfolio","- Registro con email y contraseña
+- Validación de email único
+- Requisitos de contraseña segura
+- Email de verificación
+- Opción de registro con Google/Social"
+US-039,Iniciar Sesión,Story,Highest,3,Auth,EPIC-007: Autenticación y Seguridad,"Como usuario registrado, quiero iniciar sesión en mi cuenta para acceder a mis datos de portfolio","- Login con email/password
+- Opción Recordarme
+- Login con Google/Social
+- Mensajes de error seguros (no revelar si email existe)
+- Límite de intentos fallidos"
+US-040,Cerrar Sesión,Story,Highest,1,Auth,EPIC-007: Autenticación y Seguridad,"Como usuario autenticado, quiero cerrar mi sesión para proteger mi información en dispositivos compartidos","- Botón de logout visible
+- Limpieza de tokens/sesión
+- Redirección a página de login
+- Opción de cerrar todas las sesiones"
+US-041,Recuperar Contraseña,Story,Highest,3,Auth,EPIC-007: Autenticación y Seguridad,"Como usuario que olvidó su contraseña, quiero poder resetear mi contraseña para recuperar acceso a mi cuenta","- Flujo de Olvidé mi contraseña
+- Email con link de reseteo (tiempo limitado)
+- Formulario de nueva contraseña
+- Confirmación de cambio exitoso"
+US-042,Habilitar Autenticación de Dos Factores,Story,Low,8,Auth,EPIC-007: Autenticación y Seguridad,"Como usuario consciente de la seguridad, quiero habilitar 2FA en mi cuenta para añadir una capa extra de protección","- Opción en configuración de seguridad
+- Soporte TOTP (Google Authenticator, etc.)
+- Códigos de respaldo
+- Requerido en cada login"
+US-043,Ver Historial de Sesiones,Story,Low,5,Auth,EPIC-007: Autenticación y Seguridad,"Como usuario de My Bling, quiero ver el historial de inicios de sesión para detectar accesos no autorizados","- Lista de sesiones activas
+- Dispositivo, IP, fecha de cada sesión
+- Opción de cerrar sesiones remotas
+- Alertas de nuevo dispositivo"
+US-044,Seleccionar Moneda Base,Story,High,5,Settings,EPIC-008: Configuración y Preferencias,"Como usuario de My Bling, quiero configurar mi moneda base para el portfolio para ver todos los valores consolidados en una moneda","- Selector de moneda (EUR, USD, GBP, etc.)
+- Conversión automática de otras monedas
+- Tasas de cambio actualizadas
+- Indicador de moneda en todos los valores"
+US-045,Cambiar Tema de la Aplicación,Story,High,3,Settings,EPIC-008: Configuración y Preferencias,"Como usuario de My Bling, quiero elegir entre tema claro y oscuro para usar la aplicación según mi preferencia visual","- Toggle claro/oscuro
+- Opción Seguir sistema
+- Persistencia de preferencia
+- Transición suave entre temas"
+US-046,Configurar Formato de Fecha,Story,Medium,2,Settings,EPIC-008: Configuración y Preferencias,"Como usuario de My Bling, quiero elegir el formato de fecha preferido para ver las fechas en un formato familiar","- Opciones: dd/mm/yyyy, mm/dd/yyyy, yyyy-mm-dd
+- Aplicar a toda la aplicación
+- Persistencia de preferencia"
+US-047,Configurar Formato de Números,Story,Medium,2,Settings,EPIC-008: Configuración y Preferencias,"Como usuario de My Bling, quiero elegir el formato de números (separadores) para ver los valores en un formato familiar","- Separador de miles (. o ,)
+- Separador decimal (. o ,)
+- Número de decimales para valores
+- Previsualización del formato"
+US-048,Gestionar Notificaciones,Story,Low,5,Settings,EPIC-008: Configuración y Preferencias,"Como usuario de My Bling, quiero configurar qué notificaciones recibir para estar informado sin ser molestado","- Email: cambios significativos del portfolio
+- Email: resumen semanal/mensual
+- Push notifications (si PWA)
+- Opción de desactivar todas"
+US-049,Importar Datos desde CSV,Story,High,13,Import/Export,EPIC-009: Importación y Exportación de Datos,"Como usuario de My Bling, quiero importar mis holdings desde un archivo CSV para migrar datos de spreadsheets sin reingreso manual","- Template CSV descargable
+- Upload de archivo
+- Preview de datos a importar
+- Mapeo de columnas si no coinciden
+- Validación con errores detallados
+- Confirmación antes de import final"
+US-050,Importar Transacciones desde CSV,Story,Medium,13,Import/Export,EPIC-009: Importación y Exportación de Datos,"Como usuario de My Bling, quiero importar transacciones históricas desde CSV para no tener que reingresar todo mi historial","- Template específico para transacciones
+- Vincular a holdings/posiciones existentes
+- Validación de consistencia
+- Modo dry run para preview"
+US-051,Exportar Portfolio a CSV,Story,High,5,Import/Export,EPIC-009: Importación y Exportación de Datos,"Como usuario de My Bling, quiero exportar mis datos de portfolio a CSV para tener backups o usar en otras herramientas","- Exportar holdings, posiciones, transacciones
+- Selección de qué entidades exportar
+- Exportar valoraciones históricas
+- Formato compatible con reimportación"
+US-052,Exportar Datos GDPR,Story,High,5,GDPR,EPIC-009: Importación y Exportación de Datos,"Como usuario de My Bling, quiero descargar todos mis datos personales para cumplir con mi derecho de portabilidad GDPR","- Botón Descargar mis datos
+- Incluye todos los datos del usuario
+- Formato legible (JSON o CSV)
+- Entrega por email seguro o descarga directa"
+US-053,Eliminar Cuenta y Datos,Story,High,5,GDPR,EPIC-009: Importación y Exportación de Datos,"Como usuario de My Bling, quiero poder eliminar mi cuenta y todos mis datos para ejercer mi derecho al olvido GDPR","- Flujo de confirmación múltiple
+- Opción de exportar antes de eliminar
+- Eliminación completa e irreversible
+- Confirmación por email
+- Período de gracia opcional (30 días)"
+US-054,Usar Aplicación en Móvil,Story,Highest,8,UX,EPIC-010: Experiencia de Usuario y Accesibilidad,"Como usuario de My Bling, quiero usar la aplicación cómodamente en mi smartphone para revisar mi portfolio en cualquier momento","- Diseño responsive para pantallas pequeñas
+- Navegación táctil optimizada
+- Menú hamburguesa o navegación inferior
+- Todas las funciones accesibles
+- Carga rápida en 4G (<1.5s)"
+US-055,Agregar Holding Rápidamente desde Móvil,Story,High,3,UX,EPIC-010: Experiencia de Usuario y Accesibilidad,"Como usuario móvil de My Bling, quiero agregar un holding con mínimos clicks para registrar activos rápidamente","- FAB (Floating Action Button) visible
+- Formulario simplificado para móvil
+- Teclado numérico para valores
+- Feedback háptico de confirmación"
+US-056,Ver Dashboard Simplificado,Story,Medium,3,UX,EPIC-010: Experiencia de Usuario y Accesibilidad,"Como usuario casual, quiero una vista simplificada del dashboard para ver lo esencial sin sobrecarga de información","- Toggle entre vista simple y detallada
+- Vista simple: Net Worth, cambio diario, lista top 5
+- Menos gráficos, más números grandes
+- Persistencia de preferencia"
+US-057,Recibir Onboarding Guiado,Story,Medium,5,UX,EPIC-010: Experiencia de Usuario y Accesibilidad,"Como nuevo usuario de My Bling, quiero un tutorial de introducción para aprender a usar la aplicación rápidamente","- Tour guiado la primera vez
+- Highlights de funciones principales
+- Opción de saltar
+- Opción de repetir desde configuración"
+US-058,Navegar con Atajos de Teclado,Story,Low,5,UX,EPIC-010: Experiencia de Usuario y Accesibilidad,"Como usuario avanzado de My Bling, quiero usar atajos de teclado para navegar más rápidamente","- Atajos para acciones comunes (n=nuevo, d=dashboard, h=holdings)
+- Panel de ayuda con ? mostrando atajos
+- Customizable (nice to have)"
+US-059,Usar Aplicación con Lector de Pantalla,Story,High,8,Accessibility,EPIC-010: Experiencia de Usuario y Accesibilidad,"Como usuario con discapacidad visual, quiero que la aplicación sea compatible con lectores de pantalla para poder usar la app de forma autónoma","- Todos los elementos tienen labels apropiados
+- Navegación lógica con Tab
+- Anuncios de cambios dinámicos
+- Imágenes con alt text
+- WCAG 2.1 AA compliance"
+US-060,Ver Actividad Reciente,Story,Medium,5,UX,EPIC-010: Experiencia de Usuario y Accesibilidad,"Como usuario de My Bling, quiero ver un feed de actividad reciente para saber qué ha cambiado últimamente","- Lista cronológica de eventos
+- Tipos: nuevos holdings, transacciones, cambios de valor significativos
+- Filtrable por tipo de actividad
+- Timestamps relativos (hace 2 horas)"
