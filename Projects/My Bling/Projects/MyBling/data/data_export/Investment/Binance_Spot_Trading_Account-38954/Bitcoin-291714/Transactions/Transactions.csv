@@ -1,0 +1,4 @@
+*Date,*Type,Units,Price per unit,Amount,*Currency,Notes
+3 Jan 2018,SELL,-0.03666628,15201.0,-557.36412228,USD,Transacción de ajuste autogenerada debido a la diferencia en las unidades. Puedes editar o eliminar esta Transacción manualmente. Las Transacciones de ajuste se actualizarán automáticamente si es necesario.
+4 Jan 2018,DEPOSIT,0.03680743,15180.08,558.7397319944,USD,75898f353619c4c0fa5a74cb3b6526d8123741da3e2308250ec093906c6825ae-deposit
+1 Jan 2024,BUY,0.10735398,44714.572,4800.28726663274,USD,1626952509580914400-convert

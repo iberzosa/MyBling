@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Manager - Investment Tracker</title>
+    <meta name="description" content="Professional investment portfolio management with Appgile brand styling" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body class="dark-theme">
+    <!-- Window Chrome -->
+    <div class="window-chrome">
+      <div class="traffic-lights">
+        <div class="traffic-light close"></div>
+        <div class="traffic-light minimize"></div>
+        <div class="traffic-light maximize"></div>
+      </div>
+      <div class="window-title">Portfolio Manager v2</div>
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+            Portfolio Manager
+          </div>
+        </div>
+
+        <nav class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <div class="nav-item active" data-view="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+            Dashboard
+          </div>
+        </nav>
+
+        <nav class="nav-section">
+          <div class="nav-section-title">Portfolio</div>
+          <div class="nav-item" data-view="holdings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            </svg>
+            Holdings
+            <span class="nav-badge">8</span>
+          </div>
+          <div class="nav-item" data-view="positions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            Positions
+            <span class="nav-badge">12</span>
+          </div>
+        </nav>
+
+        <nav class="nav-section">
+          <div class="nav-section-title">Activity</div>
+          <div class="nav-item" data-view="transactions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            Transactions
+          </div>
+          <div class="nav-item" data-view="valuations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            Valuations
+          </div>
+        </nav>
+
+        <nav class="nav-section" style="margin-top: auto">
+          <div class="nav-item" onclick="resetData()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+            Reset Data
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="view-section active">
+          <header class="content-header">
+            <h1 class="content-title">Dashboard</h1>
+            <div class="content-actions">
+              <span style="color: var(--appgile-gray-medium); font-size: 13px">
+                Last updated: <span id="last-updated"></span>
+              </span>
+            </div>
+          </header>
+          <div class="content-body">
+            <!-- Stats Grid -->
+            <div class="dashboard-grid stagger-animation">
+              <div class="stat-card">
+                <div class="stat-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                    <path d="M2 17l10 5 10-5" />
+                    <path d="M2 12l10 5 10-5" />
+                  </svg>
+                </div>
+                <div class="stat-label">Net Worth</div>
+                <div class="stat-value" id="total-net-worth">$0</div>
+                <div id="net-worth-change" class="stat-change positive">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  </svg>
+                  6 months trend
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                    <polyline points="17 6 23 6 23 12" />
+                  </svg>
+                </div>
+                <div class="stat-label">Total Assets</div>
+                <div class="stat-value" id="total-assets">$0</div>
+                <div class="stat-change positive">Investments + Cash</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon red">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                    <line x1="1" y1="10" x2="23" y2="10" />
+                  </svg>
+                </div>
+                <div class="stat-label">Total Liabilities</div>
+                <div class="stat-value" id="total-liabilities">$0</div>
+                <div class="stat-change negative">Mortgages + Loans</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                  </svg>
+                </div>
+                <div class="stat-label">Positions</div>
+                <div class="stat-value" id="total-positions">0</div>
+                <div class="stat-change neutral">Active investments</div>
+              </div>
+            </div>
+
+            <!-- Portfolio Trend Chart (NEW) -->
+            <div class="chart-card" style="margin-bottom: 24px">
+              <div class="chart-header">
+                <h3 class="chart-title">📈 Portfolio Trend (6 Months)</h3>
+              </div>
+              <div style="height: 300px; padding: 16px 0">
+                <canvas id="portfolio-trend-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Holdings Trend Chart (NEW) -->
+            <div class="chart-card" style="margin-bottom: 24px">
+              <div class="chart-header">
+                <h3 class="chart-title">📊 Holdings Performance</h3>
+              </div>
+              <div style="height: 320px; padding: 16px 0">
+                <canvas id="holdings-trend-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Existing Charts Row -->
+            <div class="dashboard-charts">
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h3 class="chart-title">Asset Allocation</h3>
+                </div>
+                <div id="allocation-list" class="allocation-list"></div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h3 class="chart-title">Top Holdings</h3>
+                </div>
+                <div class="data-table-wrapper" style="border: none; background: transparent; box-shadow: none">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Type</th>
+                        <th>Name</th>
+                        <th>Class</th>
+                        <th>Value</th>
+                      </tr>
+                    </thead>
+                    <tbody id="top-holdings-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Recent Transactions</h3>
+              </div>
+              <div class="data-table-wrapper" style="border: none; background: transparent; box-shadow: none">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Entity</th>
+                      <th>Type</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-tx-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Holdings View -->
+        <section id="holdings-view" class="view-section">
+          <header class="content-header">
+            <h1 class="content-title">Holdings</h1>
+            <div class="content-actions">
+              <button class="btn btn-primary" onclick="showHoldingModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add Holding
+              </button>
+            </div>
+          </header>
+          <div class="content-body">
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Level</th>
+                    <th>Class</th>
+                    <th>Type</th>
+                    <th>Currency</th>
+                    <th>Value</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="holdings-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Positions View -->
+        <section id="positions-view" class="view-section">
+          <header class="content-header">
+            <h1 class="content-title">Positions</h1>
+            <div class="content-actions">
+              <select id="position-filter" class="form-select" onchange="filterPositions()" style="width: 200px; margin-right: 8px">
+                <option value="">All Holdings</option>
+              </select>
+              <button class="btn btn-primary" onclick="showPositionModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add Position
+              </button>
+            </div>
+          </header>
+          <div class="content-body">
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ticker</th>
+                    <th>Name</th>
+                    <th>Holding</th>
+                    <th>Units</th>
+                    <th>Price</th>
+                    <th>Market Value</th>
+                    <th>Gain/Loss</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="positions-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Transactions View -->
+        <section id="transactions-view" class="view-section">
+          <header class="content-header">
+            <h1 class="content-title">Transactions</h1>
+            <div class="content-actions">
+              <button class="btn btn-secondary" onclick="showHoldingTxModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Holding Tx
+              </button>
+              <button class="btn btn-primary" onclick="showPositionTxModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Position Tx
+              </button>
+            </div>
+          </header>
+          <div class="content-body">
+            <h3 style="margin-bottom: 16px; font-size: 16px; color: var(--appgile-gray-medium)">Holding Transactions</h3>
+            <div class="data-table-wrapper" style="margin-bottom: 32px">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Holding</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="holding-tx-body"></tbody>
+              </table>
+            </div>
+
+            <h3 style="margin-bottom: 16px; font-size: 16px; color: var(--appgile-gray-medium)">Position Transactions</h3>
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Ticker</th>
+                    <th>Type</th>
+                    <th>Units</th>
+                    <th>Price</th>
+                    <th>Amount</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="position-tx-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Valuations View -->
+        <section id="valuations-view" class="view-section">
+          <header class="content-header">
+            <h1 class="content-title">Valuations</h1>
+            <div class="content-actions">
+              <span style="color: var(--appgile-gray-medium); font-size: 13px">
+                Showing latest valuation per entity
+              </span>
+            </div>
+          </header>
+          <div class="content-body">
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Entity</th>
+                    <th>Type</th>
+                    <th>Value</th>
+                    <th>Daily Change</th>
+                    <th>P&L %</th>
+                    <th>Source</th>
+                  </tr>
+                </thead>
+                <tbody id="valuations-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Holding Modal -->
+    <div id="holding-modal" class="modal-overlay" onclick="if(event.target===this)closeHoldingModal()">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="holding-modal-title" class="modal-title">Add Holding</h2>
+          <button class="modal-close" onclick="closeHoldingModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <form id="holding-form" onsubmit="event.preventDefault(); saveHolding();">
+          <div class="modal-body">
+            <input type="hidden" id="holding-id" />
+            <div class="form-group">
+              <label class="form-label">Name *</label>
+              <input type="text" id="holding-name" class="form-input" required placeholder="e.g., Interactive Brokers Portfolio" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Level *</label>
+                <select id="holding-level" class="form-select" required onchange="updateClassOptions(this.value); updateTypeOptions(this.value, document.getElementById('holding-class').value);">
+                  <option value="investment">Investment</option>
+                  <option value="cash">Cash</option>
+                  <option value="debt">Debt</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Currency *</label>
+                <select id="holding-currency" class="form-select" required>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="CHF">CHF</option>
+                  <option value="JPY">JPY</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Class *</label>
+                <select id="holding-class" class="form-select" required onchange="updateTypeOptions(document.getElementById('holding-level').value, this.value);"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Type *</label>
+                <select id="holding-type" class="form-select" required></select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notes</label>
+              <textarea id="holding-notes" class="form-textarea" placeholder="Optional notes..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeHoldingModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Holding</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Position Modal -->
+    <div id="position-modal" class="modal-overlay" onclick="if(event.target===this)closePositionModal()">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="position-modal-title" class="modal-title">Add Position</h2>
+          <button class="modal-close" onclick="closePositionModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <form id="position-form" onsubmit="event.preventDefault(); savePosition();">
+          <div class="modal-body">
+            <input type="hidden" id="position-id" />
+            <div class="form-group">
+              <label class="form-label">Holding *</label>
+              <select id="position-holding" class="form-select" required></select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Ticker *</label>
+                <input type="text" id="position-ticker" class="form-input" required placeholder="e.g., AAPL" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Currency *</label>
+                <select id="position-currency" class="form-select" required>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" id="position-name" class="form-input" placeholder="e.g., Apple Inc." />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closePositionModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Position</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Holding Transaction Modal -->
+    <div id="holding-tx-modal" class="modal-overlay" onclick="if(event.target===this)closeHoldingTxModal()">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="holding-tx-modal-title" class="modal-title">Add Transaction</h2>
+          <button class="modal-close" onclick="closeHoldingTxModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <form id="holding-tx-form" onsubmit="event.preventDefault(); saveHoldingTx();">
+          <div class="modal-body">
+            <input type="hidden" id="htx-id" />
+            <div class="form-group">
+              <label class="form-label">Holding *</label>
+              <select id="htx-holding" class="form-select" required></select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Date *</label>
+                <input type="date" id="htx-date" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Type *</label>
+                <select id="htx-type" class="form-select" required>
+                  <option value="DEPOSIT">Deposit</option>
+                  <option value="WITHDRAWAL">Withdrawal</option>
+                  <option value="INCOME">Income</option>
+                  <option value="EXPENSE">Expense</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Amount *</label>
+                <input type="number" id="htx-amount" class="form-input" required step="0.01" min="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Currency *</label>
+                <select id="htx-currency" class="form-select" required>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notes</label>
+              <input type="text" id="htx-notes" class="form-input" placeholder="Optional notes..." />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeHoldingTxModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Transaction</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Position Transaction Modal -->
+    <div id="position-tx-modal" class="modal-overlay" onclick="if(event.target===this)closePositionTxModal()">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="position-tx-modal-title" class="modal-title">Add Transaction</h2>
+          <button class="modal-close" onclick="closePositionTxModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <form id="position-tx-form" onsubmit="event.preventDefault(); savePositionTx();">
+          <div class="modal-body">
+            <input type="hidden" id="ptx-id" />
+            <div class="form-group">
+              <label class="form-label">Position *</label>
+              <select id="ptx-position" class="form-select" required></select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Date *</label>
+                <input type="date" id="ptx-date" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Type *</label>
+                <select id="ptx-type" class="form-select" required>
+                  <option value="BUY">Buy</option>
+                  <option value="SELL">Sell</option>
+                  <option value="INCOME">Income</option>
+                  <option value="CORP.ACTION">Corp Action</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Units</label>
+                <input type="number" id="ptx-units" class="form-input" step="0.000001" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Price per Unit</label>
+                <input type="number" id="ptx-price" class="form-input" step="0.01" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Amount *</label>
+                <input type="number" id="ptx-amount" class="form-input" required step="0.01" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Currency *</label>
+                <select id="ptx-currency" class="form-select" required>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notes</label>
+              <input type="text" id="ptx-notes" class="form-input" placeholder="Optional notes..." />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closePositionTxModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Transaction</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/enums.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Theme Toggle -->
+    <script>
+      function toggleTheme() {
+        const body = document.body;
+        const isDark = body.classList.toggle('dark-theme');
+        localStorage.setItem('appgile-theme', isDark ? 'dark' : 'light');
+        updateThemeIcon(isDark);
+      }
+      
+      function updateThemeIcon(isDark) {
+        const toggle = document.getElementById('theme-toggle');
+        if (!toggle) return;
+        const sunIcon = toggle.querySelector('.icon-sun');
+        const moonIcon = toggle.querySelector('.icon-moon');
+        
+        if (isDark) {
+          if (sunIcon) sunIcon.style.display = 'block';
+          if (moonIcon) moonIcon.style.display = 'none';
+        } else {
+          if (sunIcon) sunIcon.style.display = 'none';
+          if (moonIcon) moonIcon.style.display = 'block';
+        }
+      }
+      
+      // Initialize theme on page load
+      (function initTheme() {
+        const savedTheme = localStorage.getItem('appgile-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+        
+        if (isDark) {
+          document.body.classList.add('dark-theme');
+        } else {
+          document.body.classList.remove('dark-theme');
+        }
+        updateThemeIcon(isDark);
+      })();
+    </script>
+  </body>
+</html>

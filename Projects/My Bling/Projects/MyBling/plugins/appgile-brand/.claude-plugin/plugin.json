@@ -1,0 +1,9 @@
+{
+  "name": "appgile-brand",
+  "version": "1.0.0",
+  "description": "Creates professional interactive HTML documents with Appgile branding - purple headers, light body, modern cards, Heroicons, and responsive design",
+  "author": {
+    "name": "Appgile",
+    "email": "info@appgile.com"
+  }
+}

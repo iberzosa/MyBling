@@ -1,0 +1,4 @@
+symbol,name,security_type,currency,price,value,twr,mwr,total_gain,unrealized_gain,invested_amount_agc,units,unit_precision,price_per_unit_precision,current_value_precision,tg_percent_agc,average_price_agc
+0P0001HR1Z.F,Sássola Selección Base,Fund,EUR,11.18,110827.34,3.3,3.3,1486.949999999997,1486.949999999997,109340.39,9913.0,2,2,2,1.3599274705349023,11.03
+0P0001HO8G.F,Sássola Selección Dinámica,Fund,EUR,12.83,808084.72,13.75,13.75,42199.27999999991,42199.27999999991,765885.4400000001,62984.0,2,2,2,5.509868421052619,12.16
+0P0001OAWF.F,Sássola Selección Capital,Fund,EUR,11.9,215961.2,24.49,24.49,15970.24000000002,15970.24000000002,199990.96,18148.0,2,2,2,7.985480943738667,11.02

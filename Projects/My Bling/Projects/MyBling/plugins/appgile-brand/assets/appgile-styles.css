@@ -1,0 +1,355 @@
+/* 
+ * Appgile Corporate Styles
+ * Version: 1.0
+ * Company: Appgile - Developing Future
+ */
+
+/* CSS Variables - Appgile Brand Colors */
+:root {
+    --appgile-purple: #7445AD;
+    --appgile-purple-dark: #5A3699;
+    --appgile-purple-light: #8E5DC4;
+    --appgile-purple-hover: #6339A0;
+    --appgile-gray-dark: #3B424A;
+    --appgile-gray-medium: #6C757D;
+    --appgile-gray-light: #F7F7F7;
+    --appgile-white: #FFFFFF;
+    --appgile-black: #000000;
+    
+    /* Shadows and Effects */
+    --appgile-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --appgile-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --appgile-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --appgile-border: rgba(59, 66, 74, 0.1);
+    
+    /* Spacing Scale */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 40px;
+    --space-3xl: 48px;
+    --space-4xl: 56px;
+    --space-5xl: 64px;
+    
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+    --font-size-4xl: 2.5rem;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+    
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 350ms ease;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--appgile-gray-dark);
+    background-color: var(--appgile-gray-light);
+}
+
+/* Typography */
+h1, .h1 {
+    font-size: var(--font-size-4xl);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--appgile-purple);
+    margin-bottom: var(--space-lg);
+}
+
+h2, .h2 {
+    font-size: var(--font-size-3xl);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--appgile-gray-dark);
+    margin-bottom: var(--space-md);
+    margin-top: var(--space-xl);
+}
+
+h3, .h3 {
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--appgile-gray-dark);
+    margin-bottom: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+h4, .h4 {
+    font-size: var(--font-size-xl);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--appgile-gray-dark);
+    margin-bottom: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+h5, .h5 {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--appgile-gray-dark);
+    margin-bottom: var(--space-sm);
+}
+
+h6, .h6 {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--appgile-gray-dark);
+    margin-bottom: var(--space-sm);
+}
+
+p {
+    margin-bottom: var(--space-md);
+}
+
+a {
+    color: var(--appgile-purple);
+    text-decoration: none;
+    transition: color var(--transition-base);
+}
+
+a:hover {
+    color: var(--appgile-purple-dark);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    font-size: var(--font-size-base);
+    text-decoration: none;
+    text-align: center;
+    transition: all var(--transition-base);
+    cursor: pointer;
+    border: none;
+    font-family: var(--font-family);
+}
+
+.btn-primary {
+    background-color: var(--appgile-purple);
+    color: var(--appgile-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--appgile-purple-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--appgile-shadow-lg);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--appgile-purple);
+    border: 2px solid var(--appgile-purple);
+}
+
+.btn-secondary:hover {
+    background-color: var(--appgile-purple);
+    color: var(--appgile-white);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--appgile-gray-dark);
+    border: 1px solid var(--appgile-border);
+}
+
+.btn-outline:hover {
+    border-color: var(--appgile-purple);
+    color: var(--appgile-purple);
+}
+
+/* Cards & Containers */
+.card {
+    background: var(--appgile-white);
+    border: 1px solid var(--appgile-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--appgile-shadow);
+    margin-bottom: var(--space-lg);
+}
+
+.card:hover {
+    box-shadow: var(--appgile-shadow-lg);
+    transition: box-shadow var(--transition-base);
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+/* Header Styles */
+.header {
+    background: linear-gradient(135deg, var(--appgile-purple) 0%, var(--appgile-purple-dark) 100%);
+    padding: var(--space-md) 0;
+    box-shadow: var(--appgile-shadow);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    height: 40px;
+    width: auto;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    gap: var(--space-lg);
+    list-style: none;
+}
+
+.nav-link {
+    color: var(--appgile-white);
+    font-weight: 500;
+    transition: opacity var(--transition-base);
+}
+
+.nav-link:hover {
+    opacity: 0.8;
+    color: var(--appgile-white);
+}
+
+/* Footer Styles */
+.footer {
+    background-color: var(--appgile-gray-dark);
+    color: var(--appgile-gray-light);
+    padding: var(--space-2xl) 0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-2xl);
+}
+
+.footer-section h4 {
+    color: var(--appgile-white);
+    margin-bottom: var(--space-md);
+}
+
+.footer-link {
+    color: var(--appgile-purple-light);
+    display: block;
+    margin-bottom: var(--space-sm);
+}
+
+.footer-link:hover {
+    color: var(--appgile-purple);
+}
+
+.footer-bottom {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgba(247, 247, 247, 0.1);
+    text-align: center;
+    color: rgba(247, 247, 247, 0.6);
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-purple { color: var(--appgile-purple); }
+.text-dark { color: var(--appgile-gray-dark); }
+.text-light { color: var(--appgile-gray-light); }
+.text-white { color: var(--appgile-white); }
+
+.bg-purple { background-color: var(--appgile-purple); }
+.bg-dark { background-color: var(--appgile-gray-dark); }
+.bg-light { background-color: var(--appgile-gray-light); }
+.bg-white { background-color: var(--appgile-white); }
+
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.mb-xl { margin-bottom: var(--space-xl); }
+
+.p-sm { padding: var(--space-sm); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+.p-xl { padding: var(--space-xl); }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1, .h1 { font-size: var(--font-size-3xl); }
+    h2, .h2 { font-size: var(--font-size-2xl); }
+    h3, .h3 { font-size: var(--font-size-xl); }
+    h4, .h4 { font-size: var(--font-size-lg); }
+    
+    .header-content {
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+    
+    .nav {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--space-sm);
+    }
+    
+    .container {
+        padding: 0 var(--space-sm);
+    }
+    
+    .logo {
+        height: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1, .h1 { font-size: var(--font-size-2xl); }
+    h2, .h2 { font-size: var(--font-size-xl); }
+    h3, .h3 { font-size: var(--font-size-lg); }
+    
+    .btn {
+        width: 100%;
+        padding: var(--space-md) var(--space-lg);
+    }
+}

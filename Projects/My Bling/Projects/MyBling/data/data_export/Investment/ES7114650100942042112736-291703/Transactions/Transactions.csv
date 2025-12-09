@@ -1,0 +1,26 @@
+*Date,*Type,*Amount,*Currency,Notes
+30 Dec 2022,DEPOSIT,26136.53,EUR,Transacción de ajuste autogenerada debido a la diferencia en los saldos. Puedes editar o eliminar esta Transacción manualmente. Las Transacciones de ajuste se actualizarán automáticamente si es necesario.
+31 Dec 2022,WITHDRAWAL,-5.31,EUR,Intereses a su favor
+31 Jan 2023,WITHDRAWAL,-5.31,EUR,Intereses a su favor
+28 Feb 2023,WITHDRAWAL,-8.0,EUR,Intereses a su favor
+31 Mar 2023,WITHDRAWAL,-8.86,EUR,Intereses a su favor
+30 Apr 2023,WITHDRAWAL,-11.97,EUR,Intereses a su favor
+31 May 2023,WITHDRAWAL,-12.38,EUR,Intereses a su favor
+30 Jun 2023,WITHDRAWAL,-14.54,EUR,Intereses a su favor
+1 Aug 2023,WITHDRAWAL,-15.03,EUR,Intereses a su favor
+1 Sep 2023,WITHDRAWAL,-15.04,EUR,Intereses a su favor
+1 Oct 2023,WITHDRAWAL,-14.57,EUR,Intereses a tu favor
+1 Nov 2023,WITHDRAWAL,-15.07,EUR,Intereses a tu favor
+1 Dec 2023,WITHDRAWAL,-17.13,EUR,Intereses a tu favor
+1 Jan 2024,WITHDRAWAL,-17.71,EUR,Intereses a tu favor
+1 Feb 2024,WITHDRAWAL,-17.68,EUR,Intereses a tu favor
+1 Mar 2024,WITHDRAWAL,-16.55,EUR,Intereses a tu favor
+8 Mar 2024,WITHDRAWAL,-25933.24,EUR,Traspaso emitido Cuenta Nómina
+1 Apr 2024,WITHDRAWAL,-4.0,EUR,Intereses a tu favor
+1 Jun 2024,WITHDRAWAL,-0.01,EUR,Intereses a tu favor
+1 Aug 2024,WITHDRAWAL,-0.01,EUR,Intereses a tu favor
+1 Oct 2024,WITHDRAWAL,-0.01,EUR,Intereses a tu favor
+1 Dec 2024,WITHDRAWAL,-0.01,EUR,Intereses a tu favor
+1 Feb 2025,WITHDRAWAL,-0.01,EUR,Intereses a tu favor
+1 May 2025,WITHDRAWAL,-0.01,EUR,Intereses a tu favor
+1 Aug 2025,WITHDRAWAL,-0.01,EUR,Intereses a tu favor

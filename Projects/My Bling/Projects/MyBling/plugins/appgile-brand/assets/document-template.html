@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documento Appgile</title>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           APPGILE BRAND DOCUMENT STYLES
+           Purple Header + Light Body Theme
+           ============================================ */
+        
+        :root {
+            /* Appgile Brand Colors */
+            --appgile-purple: #7445AD;
+            --appgile-purple-dark: #5A3699;
+            --appgile-purple-light: #8E5DC4;
+            --appgile-purple-pale: #F3EEFA;
+            --appgile-gray-dark: #3B424A;
+            --appgile-gray-medium: #6B7280;
+            --appgile-gray-light: #F7F7F7;
+            --appgile-white: #FFFFFF;
+            --appgile-shadow: rgba(0, 0, 0, 0.08);
+            --appgile-shadow-purple: rgba(116, 69, 173, 0.15);
+            --appgile-border: rgba(59, 66, 74, 0.08);
+            
+            /* Spacing Scale (8px grid) */
+            --space-1: 8px;
+            --space-2: 16px;
+            --space-3: 24px;
+            --space-4: 32px;
+            --space-5: 40px;
+            --space-6: 48px;
+            --space-8: 64px;
+            --space-10: 80px;
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 24px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--appgile-gray-dark);
+            background-color: var(--appgile-gray-light);
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        
+        h1, h2, h3, h4, h5, h6 {
+            line-height: 1.2;
+            margin-bottom: var(--space-2);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--appgile-purple);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--appgile-gray-dark);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--appgile-gray-dark);
+        }
+
+        h4 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--appgile-gray-dark);
+        }
+
+        p {
+            margin-bottom: var(--space-2);
+            color: var(--appgile-gray-medium);
+        }
+
+        a {
+            color: var(--appgile-purple);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--appgile-purple-dark);
+        }
+
+        /* ============================================
+           HEADER - Purple Gradient
+           ============================================ */
+        
+        header {
+            background: linear-gradient(135deg, var(--appgile-purple) 0%, var(--appgile-purple-dark) 100%);
+            padding: var(--space-2) var(--space-5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(116, 69, 173, 0.3);
+        }
+
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 36px;
+            width: auto;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: var(--space-4);
+            align-items: center;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        nav a:hover {
+            color: var(--appgile-white);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        nav a svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            padding: var(--space-1);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+
+        /* ============================================
+           HERO SECTION - Optional Purple
+           ============================================ */
+        
+        .hero {
+            background: linear-gradient(135deg, var(--appgile-purple) 0%, var(--appgile-purple-dark) 100%);
+            padding: var(--space-10) var(--space-5);
+            text-align: center;
+            color: var(--appgile-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--appgile-white);
+            margin-bottom: var(--space-3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--space-4);
+            animation: fadeInUp 0.8s ease-out 0.1s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--space-2);
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        /* ============================================
+           MAIN CONTENT
+           ============================================ */
+        
+        main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--space-5);
+        }
+
+        .section {
+            margin-bottom: var(--space-8);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-6);
+        }
+
+        .section-header h2 {
+            margin-bottom: var(--space-2);
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ============================================
+           CARDS
+           ============================================ */
+        
+        .card {
+            background: var(--appgile-white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            box-shadow: 0 4px 20px var(--appgile-shadow);
+            border: 1px solid var(--appgile-border);
+            transition: all var(--transition-base);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px var(--appgile-shadow-purple);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-2);
+            margin-bottom: var(--space-2);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--appgile-purple) 0%, var(--appgile-purple-light) 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--appgile-white);
+        }
+
+        .card h4 {
+            margin-bottom: var(--space-1);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* Feature Card - Centered */
+        .feature-card {
+            background: var(--appgile-white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-5);
+            text-align: center;
+            box-shadow: 0 4px 20px var(--appgile-shadow);
+            border: 1px solid var(--appgile-border);
+            transition: all var(--transition-base);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px var(--appgile-shadow-purple);
+        }
+
+        .feature-card .feature-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--appgile-purple) 0%, var(--appgile-purple-light) 100%);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-3);
+            box-shadow: 0 8px 24px rgba(116, 69, 173, 0.3);
+        }
+
+        .feature-card .feature-icon svg {
+            width: 36px;
+            height: 36px;
+            color: var(--appgile-white);
+        }
+
+        .feature-card h3 {
+            margin-bottom: var(--space-2);
+        }
+
+        /* Stat Card */
+        .stat-card {
+            background: linear-gradient(135deg, var(--appgile-purple) 0%, var(--appgile-purple-dark) 100%);
+            border-radius: var(--radius-xl);
+            padding: var(--space-5);
+            text-align: center;
+            color: var(--appgile-white);
+            transition: all var(--transition-base);
+        }
+
+        .stat-card:hover {
+            transform: scale(1.02);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: var(--space-1);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Info Card - with accent border */
+        .info-card {
+            background: var(--appgile-white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            border-left: 4px solid var(--appgile-purple);
+            box-shadow: 0 4px 20px var(--appgile-shadow);
+        }
+
+        /* ============================================
+           GRIDS
+           ============================================ */
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-4);
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-4);
+        }
+
+        .grid-auto {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-4);
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--appgile-purple) 0%, var(--appgile-purple-dark) 100%);
+            color: var(--appgile-white);
+            box-shadow: 0 4px 15px rgba(116, 69, 173, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(116, 69, 173, 0.4);
+            color: var(--appgile-white);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--appgile-purple);
+            border: 2px solid var(--appgile-purple);
+        }
+
+        .btn-secondary:hover {
+            background: var(--appgile-purple);
+            color: var(--appgile-white);
+        }
+
+        .btn-white {
+            background: var(--appgile-white);
+            color: var(--appgile-purple);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--appgile-white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.25);
+            color: var(--appgile-white);
+        }
+
+        /* ============================================
+           BADGES & TAGS
+           ============================================ */
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .badge-purple {
+            background: var(--appgile-purple-pale);
+            color: var(--appgile-purple);
+        }
+
+        .badge-success {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .badge-warning {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        /* ============================================
+           LISTS
+           ============================================ */
+        
+        .check-list {
+            list-style: none;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-2);
+            margin-bottom: var(--space-2);
+            color: var(--appgile-gray-dark);
+        }
+
+        .check-list li svg {
+            width: 24px;
+            height: 24px;
+            color: var(--appgile-purple);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        
+        footer {
+            background: var(--appgile-gray-dark);
+            color: var(--appgile-white);
+            padding: var(--space-8) var(--space-5) var(--space-4);
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: var(--space-6);
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: var(--space-2);
+            font-size: 0.95rem;
+        }
+
+        .footer-column h4 {
+            color: var(--appgile-white);
+            margin-bottom: var(--space-2);
+            font-size: 1rem;
+        }
+
+        .footer-column a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 6px 0;
+            font-size: 0.9rem;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-column a:hover {
+            color: var(--appgile-purple-light);
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: var(--space-5) auto 0;
+            padding-top: var(--space-4);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-tagline {
+            font-style: italic;
+            color: var(--appgile-purple-light);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-delay-1 { animation-delay: 0.1s; }
+        .animate-delay-2 { animation-delay: 0.2s; }
+        .animate-delay-3 { animation-delay: 0.3s; }
+        .animate-delay-4 { animation-delay: 0.4s; }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        
+        .text-center { text-align: center; }
+        .text-purple { color: var(--appgile-purple); }
+        .text-white { color: var(--appgile-white); }
+        .text-muted { color: var(--appgile-gray-medium); }
+        
+        .bg-purple { background: var(--appgile-purple); }
+        .bg-white { background: var(--appgile-white); }
+        .bg-light { background: var(--appgile-gray-light); }
+        
+        .mb-0 { margin-bottom: 0; }
+        .mb-2 { margin-bottom: var(--space-2); }
+        .mb-4 { margin-bottom: var(--space-4); }
+        .mt-4 { margin-top: var(--space-4); }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        
+        @media (max-width: 1024px) {
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: var(--space-2) var(--space-3);
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero {
+                padding: var(--space-6) var(--space-3);
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+
+            main {
+                padding: var(--space-5) var(--space-3);
+            }
+
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: var(--space-2);
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER
+         ============================================ -->
+    <header>
+        <div class="header-content">
+            <!-- Appgile Logo (White) -->
+            <svg class="logo" viewBox="0 0 1157.7 314.64" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#FFFFFF" d="M 2.078125 259.488281 C 2.964844 256.476563 4.21875 253.519531 5.863281 250.679688 L 132.757813 30.894531 C 133.476563 29.648438 134.253906 28.460938 135.085938 27.324219 C 140.308594 19.613281 147.003906 13.675781 154.496094 9.496094 C 163.289063 4.59375 173.117188 2.214844 182.871094 2.308594 C 192.609375 2.402344 202.363281 4.96875 211.042969 9.953125 C 219.710938 14.933594 227.230469 22.207031 232.523438 31.703125 C 232.714844 32.046875 232.894531 32.390625 233.074219 32.734375 L 262.210938 82.972656 L 262.660156 83.75 L 263.207031 84.691406 L 263.757813 85.644531 L 264.316406 86.609375 L 264.882813 87.582031 L 265.453125 88.566406 C 288.609375 128.492188 311.761719 168.421875 334.914063 208.347656 L 360.628906 252.683594 C 361.808594 254.714844 362.644531 256.78125 363.261719 258.480469 L 363.265625 258.484375 C 366.554688 267.574219 366.589844 277.875 362.59375 287.503906 C 355.769531 303.929688 339.292969 313.414063 322.472656 312.109375 C 317.089844 311.746094 311.824219 310.292969 307.011719 307.847656 C 266.597656 291.394531 226.644531 282.5625 186.1875 282.265625 C 144.410156 281.953125 101.132813 290.671875 55.191406 309.390625 C 34.65625 317.710938 11.261719 307.804688 2.945313 287.265625 C -0.792969 278.042969 -0.851563 268.242188 2.078125 259.488281 M 182.476563 105.070313 L 123.628906 206.992188 C 144.773438 203.648438 165.703125 202.089844 186.5 202.242188 C 204.894531 202.378906 223.070313 203.847656 241.089844 206.59375 C 221.550781 172.753906 202.015625 138.910156 182.476563 105.070313"/>
+                <path fill="#FFFFFF" d="M 582.761719 149.722656 C 561.957031 149.722656 547.667969 133.929688 547.667969 114.628906 C 547.667969 95.324219 560.703125 79.53125 582.761719 79.53125 C 604.824219 79.53125 617.859375 95.324219 617.859375 114.628906 C 617.859375 133.929688 603.570313 149.722656 582.761719 149.722656 M 585.019531 49.949219 C 570.980469 49.949219 554.433594 55.96875 544.910156 69.753906 L 542.902344 52.707031 L 514.324219 52.707031 L 514.324219 227.9375 L 544.910156 227.9375 L 544.910156 161.757813 C 553.683594 175.292969 572.984375 179.304688 586.019531 179.304688 C 625.628906 179.304688 648.441406 150.726563 648.441406 114.628906 C 648.441406 78.277344 623.121094 49.949219 585.019531 49.949219"/>
+                <path fill="#FFFFFF" d="M 432.851563 151.980469 C 412.546875 151.980469 396.253906 137.941406 396.253906 114.375 C 396.253906 90.8125 412.546875 77.023438 432.851563 77.023438 C 480.984375 77.023438 480.984375 151.980469 432.851563 151.980469 M 469.453125 69.753906 C 462.433594 57.472656 446.640625 49.699219 430.09375 49.699219 C 393.996094 49.449219 365.667969 71.761719 365.667969 114.375 C 365.667969 157.746094 392.742188 180.308594 429.34375 180.058594 C 443.128906 179.804688 462.433594 172.785156 469.453125 158.246094 L 470.953125 176.296875 L 499.785156 176.296875 L 499.785156 52.710938 L 470.453125 52.710938"/>
+                <path fill="#FFFFFF" d="M 835.097656 114.628906 C 835.097656 96.078125 846.628906 78.027344 868.6875 78.027344 C 889.242188 78.027344 902.28125 96.078125 902.28125 114.628906 C 902.28125 133.429688 891 150.976563 868.6875 150.976563 C 846.378906 150.976563 835.097656 133.429688 835.097656 114.628906 M 868.6875 179.054688 C 908.796875 179.054688 933.113281 150.226563 933.113281 114.628906 C 933.113281 95.589844 925.757813 78.378906 912.828125 66.539063 L 924.652344 46.058594 L 899.507813 31.542969 L 887.320313 52.652344 C 881.46875 51.070313 875.164063 50.203125 868.4375 50.203125 C 829.078125 50.203125 804.511719 79.28125 804.511719 114.628906 C 804.511719 126.566406 807.222656 137.742188 812.335938 147.328125 C 788.601563 192.476563 822.886719 227.824219 861.589844 227.933594 L 861.589844 227.9375 L 920.015625 227.9375 L 920.015625 197.121094 L 861.589844 197.121094 L 861.589844 197.117188 C 847.300781 196.878906 835.449219 186.722656 837.367188 171.984375 C 846.246094 176.503906 856.757813 179.054688 868.6875 179.054688"/>
+                <path fill="#FFFFFF" d="M 1061.121094 100.089844 C 1065.628906 84.046875 1079.171875 76.023438 1095.710938 76.023438 C 1113.261719 76.023438 1125.789063 84.046875 1127.800781 100.089844 Z M 1094.710938 48.949219 C 1054.601563 48.949219 1029.03125 76.023438 1029.03125 113.625 C 1029.03125 153.234375 1054.351563 179.554688 1096.960938 179.554688 C 1115.761719 179.554688 1137.070313 173.039063 1150.109375 159.5 L 1130.558594 140.199219 C 1123.539063 147.46875 1108.75 151.730469 1097.46875 151.730469 C 1075.910156 151.730469 1062.621094 140.699219 1060.609375 125.40625 L 1157.128906 125.40625 C 1161.890625 74.519531 1136.070313 48.949219 1094.710938 48.949219"/>
+                <path fill="#FFFFFF" d="M 988.035156 176.296875 L 1018.367188 176.296875 L 1018.367188 1.066406 L 988.035156 1.066406 Z"/>
+                <path fill="#FFFFFF" d="M 944.085938 176.296875 L 974.671875 176.296875 L 974.671875 52.207031 L 944.085938 52.207031 Z"/>
+                <path fill="#FFFFFF" d="M 941.328125 17.863281 C 941.328125 41.679688 977.425781 41.679688 977.425781 17.863281 C 977.425781 -5.953125 941.328125 -5.953125 941.328125 17.863281"/>
+                <path fill="#FFFFFF" d="M 728.675781 149.722656 C 707.867188 149.722656 693.578125 133.929688 693.578125 114.628906 C 693.578125 95.324219 706.613281 79.53125 728.675781 79.53125 C 750.734375 79.53125 763.769531 95.324219 763.769531 114.628906 C 763.769531 133.929688 749.480469 149.722656 728.675781 149.722656 M 730.929688 49.949219 C 716.890625 49.949219 700.347656 55.96875 690.820313 69.753906 L 688.816406 52.707031 L 660.234375 52.707031 L 660.234375 227.9375 L 690.820313 227.9375 L 690.820313 161.757813 C 699.59375 175.292969 718.898438 179.304688 731.933594 179.304688 C 771.539063 179.304688 794.355469 150.726563 794.355469 114.628906 C 794.355469 78.277344 769.03125 49.949219 730.929688 49.949219"/>
+            </svg>
+            
+            <nav>
+                <ul>
+                    <li>
+                        <a href="#inicio">
+                            <!-- Heroicon: Home -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                            </svg>
+                            Inicio
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#servicios">
+                            <!-- Heroicon: Squares -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+                            </svg>
+                            Servicios
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#proyectos">
+                            <!-- Heroicon: Folder -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" />
+                            </svg>
+                            Proyectos
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contacto">
+                            <!-- Heroicon: Envelope -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                            </svg>
+                            Contacto
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <!-- Heroicon: Bars 3 -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 24px; height: 24px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Developing Future</h1>
+            <p>Soluciones innovadoras de inteligencia artificial y desarrollo de software para la transformación digital de tu empresa</p>
+            <div class="hero-buttons">
+                <a href="#contacto" class="btn btn-white">
+                    <!-- Heroicon: Rocket -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" />
+                    </svg>
+                    Comenzar ahora
+                </a>
+                <a href="#servicios" class="btn btn-ghost">
+                    Ver servicios
+                    <!-- Heroicon: Arrow Right -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MAIN CONTENT
+         ============================================ -->
+    <main>
+        <!-- Stats Section -->
+        <section class="section">
+            <div class="grid-4">
+                <div class="stat-card animate-in animate-delay-1">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Proyectos completados</div>
+                </div>
+                <div class="stat-card animate-in animate-delay-2">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Clientes satisfechos</div>
+                </div>
+                <div class="stat-card animate-in animate-delay-3">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Años de experiencia</div>
+                </div>
+                <div class="stat-card animate-in animate-delay-4">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Soporte técnico</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section" id="servicios">
+            <div class="section-header">
+                <span class="badge badge-purple">Nuestros Servicios</span>
+                <h2>Soluciones de IA para tu negocio</h2>
+                <p>Transformamos empresas con tecnología de vanguardia y soluciones personalizadas</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="feature-card animate-in animate-delay-1">
+                    <div class="feature-icon">
+                        <!-- Heroicon: CPU Chip -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z" />
+                        </svg>
+                    </div>
+                    <h3>Inteligencia Artificial</h3>
+                    <p>Soluciones de IA personalizadas para automatizar procesos y tomar decisiones basadas en datos.</p>
+                </div>
+
+                <div class="feature-card animate-in animate-delay-2">
+                    <div class="feature-icon">
+                        <!-- Heroicon: Code Bracket -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+                        </svg>
+                    </div>
+                    <h3>Desarrollo de Software</h3>
+                    <p>Aplicaciones web y móviles de alto rendimiento con las últimas tecnologías del mercado.</p>
+                </div>
+
+                <div class="feature-card animate-in animate-delay-3">
+                    <div class="feature-icon">
+                        <!-- Heroicon: Cloud -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z" />
+                        </svg>
+                    </div>
+                    <h3>Cloud & DevOps</h3>
+                    <p>Infraestructura escalable en la nube con automatización y despliegue continuo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards with Icons Section -->
+        <section class="section">
+            <div class="section-header">
+                <span class="badge badge-purple">Características</span>
+                <h2>¿Por qué elegir Appgile?</h2>
+            </div>
+
+            <div class="grid-2">
+                <div class="card animate-in animate-delay-1">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <!-- Heroicon: Bolt -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Desarrollo Ágil</h4>
+                            <p class="mb-0">Entregas rápidas con metodologías ágiles y ciclos de feedback constante.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-in animate-delay-2">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <!-- Heroicon: Shield Check -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Seguridad Garantizada</h4>
+                            <p class="mb-0">Aplicamos las mejores prácticas de seguridad en cada proyecto.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-in animate-delay-3">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <!-- Heroicon: Users -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Equipo Experto</h4>
+                            <p class="mb-0">Profesionales con amplia experiencia en tecnologías de vanguardia.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-in animate-delay-4">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <!-- Heroicon: Chart Bar -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Resultados Medibles</h4>
+                            <p class="mb-0">KPIs claros y métricas de rendimiento para medir el éxito.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Card Section -->
+        <section class="section">
+            <div class="info-card">
+                <h3>¿Listo para transformar tu negocio?</h3>
+                <p>Contáctanos hoy para una consulta gratuita y descubre cómo la IA puede impulsar tu empresa hacia el futuro.</p>
+                <ul class="check-list mt-4">
+                    <li>
+                        <!-- Heroicon: Check Circle -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        Consultoría inicial sin compromiso
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        Propuesta personalizada en 48 horas
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        Equipo dedicado para tu proyecto
+                    </li>
+                </ul>
+                <div class="mt-4">
+                    <a href="#contacto" class="btn btn-primary">
+                        Solicitar consulta
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <!-- Appgile Logo (White) -->
+                <svg class="logo" viewBox="0 0 1157.7 314.64" xmlns="http://www.w3.org/2000/svg" style="height: 32px; margin-bottom: 16px;">
+                    <path fill="#FFFFFF" d="M 2.078125 259.488281 C 2.964844 256.476563 4.21875 253.519531 5.863281 250.679688 L 132.757813 30.894531 C 133.476563 29.648438 134.253906 28.460938 135.085938 27.324219 C 140.308594 19.613281 147.003906 13.675781 154.496094 9.496094 C 163.289063 4.59375 173.117188 2.214844 182.871094 2.308594 C 192.609375 2.402344 202.363281 4.96875 211.042969 9.953125 C 219.710938 14.933594 227.230469 22.207031 232.523438 31.703125 C 232.714844 32.046875 232.894531 32.390625 233.074219 32.734375 L 262.210938 82.972656 L 262.660156 83.75 L 263.207031 84.691406 L 263.757813 85.644531 L 264.316406 86.609375 L 264.882813 87.582031 L 265.453125 88.566406 C 288.609375 128.492188 311.761719 168.421875 334.914063 208.347656 L 360.628906 252.683594 C 361.808594 254.714844 362.644531 256.78125 363.261719 258.480469 L 363.265625 258.484375 C 366.554688 267.574219 366.589844 277.875 362.59375 287.503906 C 355.769531 303.929688 339.292969 313.414063 322.472656 312.109375 C 317.089844 311.746094 311.824219 310.292969 307.011719 307.847656 C 266.597656 291.394531 226.644531 282.5625 186.1875 282.265625 C 144.410156 281.953125 101.132813 290.671875 55.191406 309.390625 C 34.65625 317.710938 11.261719 307.804688 2.945313 287.265625 C -0.792969 278.042969 -0.851563 268.242188 2.078125 259.488281 M 182.476563 105.070313 L 123.628906 206.992188 C 144.773438 203.648438 165.703125 202.089844 186.5 202.242188 C 204.894531 202.378906 223.070313 203.847656 241.089844 206.59375 C 221.550781 172.753906 202.015625 138.910156 182.476563 105.070313"/>
+                    <path fill="#FFFFFF" d="M 582.761719 149.722656 C 561.957031 149.722656 547.667969 133.929688 547.667969 114.628906 C 547.667969 95.324219 560.703125 79.53125 582.761719 79.53125 C 604.824219 79.53125 617.859375 95.324219 617.859375 114.628906 C 617.859375 133.929688 603.570313 149.722656 582.761719 149.722656 M 585.019531 49.949219 C 570.980469 49.949219 554.433594 55.96875 544.910156 69.753906 L 542.902344 52.707031 L 514.324219 52.707031 L 514.324219 227.9375 L 544.910156 227.9375 L 544.910156 161.757813 C 553.683594 175.292969 572.984375 179.304688 586.019531 179.304688 C 625.628906 179.304688 648.441406 150.726563 648.441406 114.628906 C 648.441406 78.277344 623.121094 49.949219 585.019531 49.949219"/>
+                    <path fill="#FFFFFF" d="M 432.851563 151.980469 C 412.546875 151.980469 396.253906 137.941406 396.253906 114.375 C 396.253906 90.8125 412.546875 77.023438 432.851563 77.023438 C 480.984375 77.023438 480.984375 151.980469 432.851563 151.980469 M 469.453125 69.753906 C 462.433594 57.472656 446.640625 49.699219 430.09375 49.699219 C 393.996094 49.449219 365.667969 71.761719 365.667969 114.375 C 365.667969 157.746094 392.742188 180.308594 429.34375 180.058594 C 443.128906 179.804688 462.433594 172.785156 469.453125 158.246094 L 470.953125 176.296875 L 499.785156 176.296875 L 499.785156 52.710938 L 470.453125 52.710938"/>
+                    <path fill="#FFFFFF" d="M 835.097656 114.628906 C 835.097656 96.078125 846.628906 78.027344 868.6875 78.027344 C 889.242188 78.027344 902.28125 96.078125 902.28125 114.628906 C 902.28125 133.429688 891 150.976563 868.6875 150.976563 C 846.378906 150.976563 835.097656 133.429688 835.097656 114.628906 M 868.6875 179.054688 C 908.796875 179.054688 933.113281 150.226563 933.113281 114.628906 C 933.113281 95.589844 925.757813 78.378906 912.828125 66.539063 L 924.652344 46.058594 L 899.507813 31.542969 L 887.320313 52.652344 C 881.46875 51.070313 875.164063 50.203125 868.4375 50.203125 C 829.078125 50.203125 804.511719 79.28125 804.511719 114.628906 C 804.511719 126.566406 807.222656 137.742188 812.335938 147.328125 C 788.601563 192.476563 822.886719 227.824219 861.589844 227.933594 L 861.589844 227.9375 L 920.015625 227.9375 L 920.015625 197.121094 L 861.589844 197.121094 L 861.589844 197.117188 C 847.300781 196.878906 835.449219 186.722656 837.367188 171.984375 C 846.246094 176.503906 856.757813 179.054688 868.6875 179.054688"/>
+                    <path fill="#FFFFFF" d="M 1061.121094 100.089844 C 1065.628906 84.046875 1079.171875 76.023438 1095.710938 76.023438 C 1113.261719 76.023438 1125.789063 84.046875 1127.800781 100.089844 Z M 1094.710938 48.949219 C 1054.601563 48.949219 1029.03125 76.023438 1029.03125 113.625 C 1029.03125 153.234375 1054.351563 179.554688 1096.960938 179.554688 C 1115.761719 179.554688 1137.070313 173.039063 1150.109375 159.5 L 1130.558594 140.199219 C 1123.539063 147.46875 1108.75 151.730469 1097.46875 151.730469 C 1075.910156 151.730469 1062.621094 140.699219 1060.609375 125.40625 L 1157.128906 125.40625 C 1161.890625 74.519531 1136.070313 48.949219 1094.710938 48.949219"/>
+                    <path fill="#FFFFFF" d="M 988.035156 176.296875 L 1018.367188 176.296875 L 1018.367188 1.066406 L 988.035156 1.066406 Z"/>
+                    <path fill="#FFFFFF" d="M 944.085938 176.296875 L 974.671875 176.296875 L 974.671875 52.207031 L 944.085938 52.207031 Z"/>
+                    <path fill="#FFFFFF" d="M 941.328125 17.863281 C 941.328125 41.679688 977.425781 41.679688 977.425781 17.863281 C 977.425781 -5.953125 941.328125 -5.953125 941.328125 17.863281"/>
+                    <path fill="#FFFFFF" d="M 728.675781 149.722656 C 707.867188 149.722656 693.578125 133.929688 693.578125 114.628906 C 693.578125 95.324219 706.613281 79.53125 728.675781 79.53125 C 750.734375 79.53125 763.769531 95.324219 763.769531 114.628906 C 763.769531 133.929688 749.480469 149.722656 728.675781 149.722656 M 730.929688 49.949219 C 716.890625 49.949219 700.347656 55.96875 690.820313 69.753906 L 688.816406 52.707031 L 660.234375 52.707031 L 660.234375 227.9375 L 690.820313 227.9375 L 690.820313 161.757813 C 699.59375 175.292969 718.898438 179.304688 731.933594 179.304688 C 771.539063 179.304688 794.355469 150.726563 794.355469 114.628906 C 794.355469 78.277344 769.03125 49.949219 730.929688 49.949219"/>
+                </svg>
+                <p><strong class="footer-tagline">Developing Future</strong></p>
+                <p>Soluciones innovadoras de IA y desarrollo de software para la transformación digital.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Servicios</h4>
+                <a href="#">Inteligencia Artificial</a>
+                <a href="#">Desarrollo Web</a>
+                <a href="#">Desarrollo Móvil</a>
+                <a href="#">Cloud & DevOps</a>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Empresa</h4>
+                <a href="#">Sobre nosotros</a>
+                <a href="#">Equipo</a>
+                <a href="#">Carreras</a>
+                <a href="#">Blog</a>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <a href="mailto:hello@appgile.com">hello@appgile.com</a>
+                <a href="tel:+34913544245">+34 913 544 245</a>
+                <a href="#">Madrid, España</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2025 Appgile SLU. Todos los derechos reservados.</p>
+            <p>Boadilla del Monte, Madrid</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT - Animations & Interactions
+         ============================================ -->
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.animate-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header background on scroll
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 4px 30px rgba(116, 69, 173, 0.4)';
+            } else {
+                header.style.boxShadow = '0 4px 20px rgba(116, 69, 173, 0.3)';
+            }
+        });
+
+        // Mobile menu toggle (basic implementation)
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav ul');
+        
+        if (mobileMenuBtn && nav) {
+            mobileMenuBtn.addEventListener('click', () => {
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "appgile-brand-dark",
+  "version": "1.0.0",
+  "description": "Creates professional interactive HTML documents with Appgile dark mode branding - purple accents on dark backgrounds, modern cards, Heroicons, and responsive design",
+  "author": {
+    "name": "Appgile",
+    "email": "info@appgile.com"
+  }
+}
