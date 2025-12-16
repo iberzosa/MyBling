@@ -1,0 +1,2 @@
+symbol,name,security_type,currency,price,value,twr,mwr,total_gain,unrealized_gain,invested_amount_agc,units,unit_precision,price_per_unit_precision,current_value_precision,tg_percent_agc,average_price_agc
+SAN.MC,Banco Santander,Equity,EUR,9.63,171568.08,93.28,93.28,42580.240000000005,42580.240000000005,128987.84000000001,17816.0,2,2,2,33.011049723756905,7.24

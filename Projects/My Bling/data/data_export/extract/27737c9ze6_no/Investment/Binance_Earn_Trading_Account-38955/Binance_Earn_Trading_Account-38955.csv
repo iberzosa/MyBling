@@ -1,0 +1,4 @@
+symbol,name,security_type,currency,price,value,twr,mwr,total_gain,unrealized_gain,invested_amount_agc,units,unit_precision,price_per_unit_precision,current_value_precision,tg_percent_agc,average_price_agc
+SOL,Solana,Crypto,USD,112.7124,803.803,-13.46,-12.99,-594.0892406607215,-594.0892406607213,1397.8922576209927,6.0744932,17,4,4,-42.49892918584256,230.12491933005913
+ADA,Cardano,Crypto,USD,0.3485,0.0,N/A,-86.6,0.6529812753799991,-1.5543122344752192e-15,0.0,0.0,17,4,4,8.957530115963323,0.0
+W,W,Crypto,USD,0.0,0.0,23.73,N/A,-0.2463972235767397,0.0,0.2463972235767397,2.7755575615628914e-17,17,4,4,-100.0,8877395554282638.0
